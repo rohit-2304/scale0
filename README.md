@@ -1,6 +1,5 @@
 # Cummins Hackathon Project - Judge README
 
-This document gives judges a quick understanding of what each GitHub repository is for, how they connect, and what to review.
 
 ## Important Repository Links (Quick Access)
 
@@ -18,7 +17,7 @@ Our solution is split into four focused repositories:
 3. AI pipeline repository for log analysis and automated repo updates.
 4. App repository for the ecommerce platform.
 
-Together, these repos form one end-to-end system from code -> CI/CD -> deployment -> monitoring -> AI insights.
+Together, these repos form one end-to-end system from code -> CI/CD -> deployment -> monitoring -> AI insights->Ai solving the issues automatically without human interference.
 
 ## Repository Map
 
@@ -29,12 +28,7 @@ Together, these repos form one end-to-end system from code -> CI/CD -> deploymen
 | [cummins-ai-pipeline](https://github.com/KshitijDatir/cummins-ai-pipeline) | AIOps automation layer | Detects issues from logs and updates repos/manifests when needed |
 | [Cummins-Software-hackathon-app](https://github.com/Parikshit09-coder/Cummins-Software-hackathon-app) | Ecommerce application | User-facing website, business APIs, checkout/order workflows |
 
-### Repository Links (Repeated)
 
-- **https://github.com/Parikshit09-coder/cummins-dashboard**
-- **https://github.com/Parikshit09-coder/Cummins-Software-hackathon-k8s**
-- **https://github.com/KshitijDatir/cummins-ai-pipeline**
-- **https://github.com/Parikshit09-coder/Cummins-Software-hackathon-app**
 
 ## Closed-Loop GitOps Architecture
 
@@ -109,7 +103,7 @@ The server listens on `PORT` and exposes webhook endpoint:
 
 This multi-repository architecture was chosen intentionally to keep app development, infrastructure, observability, and AI workflows modular and scalable while still integrated through CI/CD automation.
 
-## Repository Links (Final Repeat)
+## Repository Links 
 
 1. **Dashboard:** **https://github.com/Parikshit09-coder/cummins-dashboard**
 2. **K8s:** **https://github.com/Parikshit09-coder/Cummins-Software-hackathon-k8s**
