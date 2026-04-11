@@ -1,4 +1,4 @@
-# Cummins Hackathon Project - Judge README
+    # Cummins Hackathon Project - Judge README
 
 This document gives judges a quick understanding of what each GitHub repository is for, how they connect, and what to review.
 
