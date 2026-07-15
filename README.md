@@ -1,6 +1,6 @@
 # 🏭 Cummins ZeroScale — AIOps Self-Healing Platform
 
-> **Hackathon Project** · Cummins Software Hackathon 2026  
+> **Hackathon Project** · 2nd Runners Up at Cummins Software Hackathon 2026  
 > Automatically detects, diagnoses, and repairs infrastructure and application incidents — closing the loop from alert to merged PR without human intervention.
 
 ---
