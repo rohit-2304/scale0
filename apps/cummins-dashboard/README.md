@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📊 Cummins Ops Dashboard
 
-## Getting Started
+Real-time AIOps operations dashboard built with **Next.js 14** (App Router). Displays live incident timelines, AI decision steps, and system health — fed directly from the `aiops_tracker` MongoDB collection via the AI Pipeline's `/issues` endpoint.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- **Live incident feed** — polls `/issues` API for newest incidents
+- **Step-by-step timeline** — visualises every LangGraph node execution with status badges and duration
+- **Status at a glance** — colour-coded incident states: `resolved`, `in_progress`, `sde_handoff`, `dos_blocked`, `escalated`
+- **PR links** — resolved incidents show the direct GitHub PR URL
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph DASH["Next.js Dashboard (:3000)"]
+        APP["app/\n(App Router pages)"]
+        COMP["components/\n(UI components)"]
+        LIB["lib/\n(API client helpers)"]
+    end
+
+    subgraph API["AI Pipeline (:8000)"]
+        ISS["GET /issues\n(last 50 incidents)"]
+        TML["GET /incident/{id}/timeline\n(full step log)"]
+    end
+
+    MONGO[("MongoDB\naiops_tracker")]
+
+    APP --> LIB --> ISS & TML
+    ISS --> MONGO
+    TML --> MONGO
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Running Locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev       # → http://localhost:3000
+```
 
-## Learn More
+**Required**: The AI Pipeline must be running at `http://localhost:8000` (or set `NEXT_PUBLIC_API_URL` in `.env.local`).
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment Variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Default | Description |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | `http://localhost:8000` | AI Pipeline base URL |
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tech Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| | |
+|---|---|
+| Framework | Next.js 14 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Linting | ESLint |
